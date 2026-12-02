@@ -1,0 +1,168 @@
+{% extends 'core/base_public.html' %}
+{% block title %}System Documentation — Acadex{% endblock %}
+{% block content %}
+<section class="about">
+  <h1 class="about-title">About Acadex</h1>
+  <p class="about-tag">Making academic life a little easier.</p>
+  <p class="about-intro">Acadex is a student-focused academic task tracker designed to help students organize their schoolwork, manage deadlines, and keep track of their academic responsibilities in one place.</p>
+
+  <div class="about-panel">
+    <article class="about-card">
+      <h2>Mission</h2>
+      <p>Our mission is to make academic task management simple, organized, and accessible for students.</p>
+      <svg class="pic" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="30" cy="34" r="24" fill="#b3261e"/><circle cx="30" cy="34" r="17" fill="#fff"/>
+        <circle cx="30" cy="34" r="11" fill="#b3261e"/><circle cx="30" cy="34" r="5" fill="#fff"/>
+        <path d="M32 32L54 10" stroke="#b3261e" stroke-width="4" stroke-linecap="round"/>
+        <path d="M46 4v12h12" fill="none" stroke="#b3261e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </article>
+    <article class="about-card">
+      <h2>Vision</h2>
+      <p>We envision a learning environment where students can manage their responsibilities with confidence, stay organized, and focus on achieving their academic goals.</p>
+      <svg class="pic" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M2 32C10 18 20 12 32 12s22 6 30 20c-8 14-18 20-30 20S10 46 2 32z" fill="none" stroke="#3fa34d" stroke-width="6" stroke-linejoin="round"/>
+        <circle cx="32" cy="32" r="12" fill="#3fa34d"/><circle cx="32" cy="32" r="5" fill="#fff"/>
+      </svg>
+    </article>
+    <article class="about-card">
+      <h2>Why We created Acadex</h2>
+      <p>Students often have to manage multiple assignments, projects, exams and deadlines at the same time. With so many responsibilities to remember, it&rsquo;s easy for important tasks to be forgotten or overlooked.</p>
+      <p>Acadex was created to provide students with a simple and organized way to keep track of their academic responsibilities.</p>
+    </article>
+  </div>
+
+  <div class="about-band">
+    <div class="about-item">
+      <span class="about-ico"><svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">
+        <rect x="6" y="8" width="52" height="50" rx="6" fill="#fff" stroke="#3a7bd5" stroke-width="4"/>
+        <path d="M6 14a6 6 0 016-6h40a6 6 0 016 6v10H6z" fill="#3a7bd5"/>
+        <rect x="16" y="2" width="6" height="12" rx="3" fill="#2d9a4a"/><rect x="42" y="2" width="6" height="12" rx="3" fill="#2d9a4a"/>
+        <text x="32" y="50" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#2d9a4a">31</text></svg></span>
+      <div><h3>Organize</h3><p>Keep academic tasks in one place.</p></div>
+    </div>
+    <div class="about-item">
+      <span class="about-ico"><svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">
+        <path d="M32 6a4 4 0 014 4v2c8 2 14 9 14 18 0 12 6 14 6 18H8c0-4 6-6 6-18 0-9 6-16 14-18v-2a4 4 0 014-4z" fill="none" stroke="#f5b800" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M26 54a6 6 0 0012 0" fill="none" stroke="#f5b800" stroke-width="5" stroke-linecap="round"/></svg></span>
+      <div><h3>Plan</h3><p>Stay aware of upcoming deadlines.</p></div>
+    </div>
+    <div class="about-item">
+      <span class="about-ico"><svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">
+        <rect x="8" y="38" width="12" height="20" rx="2" fill="#1a73e8"/><rect x="26" y="26" width="12" height="32" rx="2" fill="#1a73e8"/>
+        <rect x="44" y="10" width="12" height="48" rx="2" fill="#1a73e8"/></svg></span>
+      <div><h3>Achieve</h3><p>Complete tasks and stay on track toward your goals.</p></div>
+    </div>
+  </div>
+</section>
+<section class="doc-container" style="max-width: 960px; margin: 40px auto; padding: 0 24px; color: var(--maroon);">
+  <h1 style="font: 700 36px/1.2 var(--serif); margin-bottom: 8px;">System Documentation</h1>
+  <p style="margin-bottom: 32px; opacity: 0.85;">Acadex Management System — Overview, Functionalities, Scope, and AI Prompt</p>
+
+  <div style="background: #fff; border: 1px solid rgba(97, 2, 26, 0.15); border-radius: 14px; padding: 28px; margin-bottom: 24px;">
+    <h2 style="font: 700 24px/1.3 var(--serif); margin-top: 0;">Introduction</h2>
+    <p style="line-height: 1.6; text-align: justify;">
+      The Acadex Management System is a web application designed for students and school administrators. It addresses the challenges of organizing academic tasks, monitoring deadlines, and managing student records by allowing students to track their tasks and academic progress for each subject, while providing administrators with a centralized platform to manage student accounts, subjects, and enrollments.
+    </p>
+  </div>
+
+  <div style="background: #fff; border: 1px solid rgba(97, 2, 26, 0.15); border-radius: 14px; padding: 28px; margin-bottom: 24px; overflow-x: auto;">
+    <h2 style="font: 700 24px/1.3 var(--serif); margin-top: 0; margin-bottom: 18px;">System Functionalities</h2>
+    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14.5px; line-height: 1.55;">
+      <thead>
+        <tr style="border-bottom: 1.5px solid rgba(97, 2, 26, 0.18); color: rgba(97, 2, 26, 0.72); font-size: 13px;">
+          <th style="padding: 12px 14px; width: 13%;">For</th>
+          <th style="padding: 12px 14px; width: 22%;">Functionality</th>
+          <th style="padding: 12px 14px; width: 33%;">What users can do</th>
+          <th style="padding: 12px 14px; width: 32%;">Expected result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom: 1px solid rgba(97, 2, 26, 0.1);">
+          <td style="padding: 16px 14px; vertical-align: top;">
+            <span style="display: inline-block; background: #f8ede8; color: var(--maroon); font-weight: 600; font-size: 12.5px; padding: 4px 12px; border-radius: 999px;">Student</span>
+          </td>
+          <td style="padding: 16px 14px; vertical-align: top; font-weight: 700;">Sign up and log in</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Register a student account or log in using their School ID or email and password, then log out securely.</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">The student is redirected to their personal dashboard. Invalid or missing credentials show a clear error message.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(97, 2, 26, 0.1);">
+          <td style="padding: 16px 14px; vertical-align: top;">
+            <span style="display: inline-block; background: #f8ede8; color: var(--maroon); font-weight: 600; font-size: 12.5px; padding: 4px 12px; border-radius: 999px;">Student</span>
+          </td>
+          <td style="padding: 16px 14px; vertical-align: top; font-weight: 700;">Manage academic tasks</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Add, edit, filter, and update tasks with a subject category, title, due date, and status (Pending, In Progress, or Completed).</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Tasks are saved to MySQL and immediately appear on the dashboard and task list with updated status badges.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(97, 2, 26, 0.1);">
+          <td style="padding: 16px 14px; vertical-align: top;">
+            <span style="display: inline-block; background: #f8ede8; color: var(--maroon); font-weight: 600; font-size: 12.5px; padding: 4px 12px; border-radius: 999px;">Student</span>
+          </td>
+          <td style="padding: 16px 14px; vertical-align: top; font-weight: 700;">Trash bin &amp; recovery</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Delete tasks to move them to the trash bin, then restore accidentally deleted items or permanently remove them.</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Restored tasks return to the active task list intact; permanently deleted tasks are removed from the database.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(97, 2, 26, 0.1);">
+          <td style="padding: 16px 14px; vertical-align: top;">
+            <span style="display: inline-block; background: #f8ede8; color: var(--maroon); font-weight: 600; font-size: 12.5px; padding: 4px 12px; border-radius: 999px;">Student</span>
+          </td>
+          <td style="padding: 16px 14px; vertical-align: top; font-weight: 700;">Track subjects &amp; progress</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">View subject cards, completion progress bars, total completed/scheduled subjects, and upcoming deadlines.</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Completion counts and progress bars update automatically whenever tasks are added, completed, or removed.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(97, 2, 26, 0.1);">
+          <td style="padding: 16px 14px; vertical-align: top;">
+            <span style="display: inline-block; background: #f8ede8; color: var(--maroon); font-weight: 600; font-size: 12.5px; padding: 4px 12px; border-radius: 999px;">Student</span>
+          </td>
+          <td style="padding: 16px 14px; vertical-align: top; font-weight: 700;">Profile &amp; password request</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Update personal profile information, change their password, or submit a forgot-password request if locked out.</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Profile and password updates save immediately; forgot-password requests notify the administrator for reset assistance.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(97, 2, 26, 0.1);">
+          <td style="padding: 16px 14px; vertical-align: top;">
+            <span style="display: inline-block; background: var(--maroon); color: #fff; font-weight: 600; font-size: 12.5px; padding: 4px 12px; border-radius: 999px;">Admin</span>
+          </td>
+          <td style="padding: 16px 14px; vertical-align: top; font-weight: 700;">Manage student records</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Add new students, edit student details, search records, deactivate or delete accounts, and issue temporary passwords.</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Student account statuses and credentials update in MySQL, and temporary passwords allow locked-out students to log in.</td>
+        </tr>
+        <tr>
+          <td style="padding: 16px 14px; vertical-align: top;">
+            <span style="display: inline-block; background: var(--maroon); color: #fff; font-weight: 600; font-size: 12.5px; padding: 4px 12px; border-radius: 999px;">Admin</span>
+          </td>
+          <td style="padding: 16px 14px; vertical-align: top; font-weight: 700;">Categories, tasks &amp; settings</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Create, rename, or delete subject categories, monitor all student tasks, and configure the active academic year and semester.</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Updated subject categories and semester settings apply across the system for all student task forms and progress views.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="background: #fff; border: 1px solid rgba(97, 2, 26, 0.15); border-radius: 14px; padding: 28px; margin-bottom: 24px;">
+    <h2 style="font: 700 24px/1.3 var(--serif); margin-top: 0;">Scope and Limitations</h2>
+    <h3 style="font-size: 18px; margin-bottom: 8px;">Scope</h3>
+    <p style="line-height: 1.6; margin-bottom: 16px; text-align: justify;">
+      The system is a web-based task management system designed for students and administrators of a single school. It supports two types of accounts: student and administrator. A student logs in using their School ID or email. Once logged in, they can add, edit, and delete their tasks, and each task has a subject, title, due date, and status. Deleted tasks go to a trash bin first, so a student can restore them if they deleted a task by mistake. Students can also check their subjects, their progress, and their upcoming deadlines, and they can update their profile and change their password. The administrator manages student records—adding new students, editing their information, deactivating or deleting accounts, and searching for students—alongside viewing all tasks, managing subject categories, configuring school settings (academic year and semester), and issuing temporary passwords for reset requests. All records are stored in a MySQL database.
+    </p>
+
+    <h3 style="font-size: 18px; margin-bottom: 8px;">Limitations</h3>
+    <p style="line-height: 1.6; margin-bottom: 0; text-align: justify;">
+      The system runs locally on the computer hosting the XAMPP server and MySQL database rather than a public web host. It is built for a single school and does not include grading, attendance tracking, file uploads, or direct user-to-user messaging. Automated password-reset emails, real-time push notifications, third-party social logins (Facebook, Google, Apple), and a native mobile application are outside the scope of the current version. Because the system does not send emails, students who forget their password must request a temporary password from the administrator, while an administrator password reset requires terminal access on the host server.
+    </p>
+  </div>
+
+  <div style="background: #fff; border: 1px solid rgba(97, 2, 26, 0.15); border-radius: 14px; padding: 28px;">
+    <h2 style="font: 700 24px/1.3 var(--serif); margin-top: 0; margin-bottom: 8px;">AI Prompt Provided</h2>
+    <p style="margin-top: 0; margin-bottom: 18px; opacity: 0.78; font-size: 14.5px;">
+      These are the prompts we used to ask the AI to help build our system, with their original wording and spelling.
+    </p>
+    <div style="background: #f8f4f2; border: 1px solid rgba(97, 2, 26, 0.12); border-radius: 12px; padding: 22px 24px; font-size: 14.5px; line-height: 1.65;">
+      <p style="margin-top: 0; margin-bottom: 18px; white-space: pre-wrap;">Prompt 1:
+Paste your first exact prompt here, keeping its original wording and spelling.</p>
+
+      <p style="margin: 0; white-space: pre-wrap;">Prompt 2:
+Paste your second exact prompt here (or delete this paragraph if you only used one prompt).</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

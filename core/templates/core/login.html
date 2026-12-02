@@ -1,0 +1,32 @@
+{% extends 'core/auth_base.html' %}
+{% load static %}
+{% block title %}Login{% endblock %}
+{% block body %}
+<div class="login-wrap">
+  <div class="login-left">
+    <h1 class="login-title">LOGIN</h1>
+    {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors.0 }}</div>{% endif %}
+    {% for m in messages %}<div class="alert alert-{{ m.tags }}">{{ m }}</div>{% endfor %}
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="field"><label for="{{ form.username.id_for_label }}">School ID / Email Address</label>{{ form.username }}</div>
+      <div class="field pw">
+        <label for="{{ form.password.id_for_label }}">Password</label>{{ form.password }}
+        <button type="button" class="eye" data-toggle-pw aria-label="Show or hide password">
+          <svg class="icon eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <svg class="icon eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+            <line x1="1" y1="1" x2="23" y2="23"/>
+          </svg>
+        </button>
+      </div>
+      {% if request.GET.type != 'admin' %}<a class="forgot" href="{% url 'password_reset' %}">Forgot password?</a>{% endif %}
+      <button class="btn btn-maroon btn-pill" type="submit">Log In</button>
+    </form>
+  </div>
+  <div class="login-right"><img src="{% static 'core/img/login-room.png' %}" alt=""></div>
+</div>
+{% endblock %}

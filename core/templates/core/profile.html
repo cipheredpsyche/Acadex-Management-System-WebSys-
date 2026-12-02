@@ -1,0 +1,144 @@
+{% extends 'core/base_app.html' %}
+{% block title %}Profile{% endblock %}
+{% block page_head %}<section class="page-head tall"><h1>My Profile</h1></section>{% endblock %}
+{% block content %}
+<section class="profile-card">
+  <div class="photo-col">
+    {% if user.photo %}<img class="photo" src="{{ user.photo.url }}" alt="Profile photo">
+    {% else %}<div class="photo avatar-xl">{{ user.initials }}</div>{% endif %}
+    <form method="post" action="{% url 'profile_photo' %}" enctype="multipart/form-data">
+      {% csrf_token %}
+      <label class="change-photo"><svg class="icon"><use href="#i-camera"/></svg> Change Photo
+        <input type="file" name="photo" accept="image/*" data-autosubmit hidden></label>
+    </form>
+  </div>
+  <div class="profile-info">
+    <h2>{{ user.full_name }}</h2>
+    <div class="info-grid">
+      <div>
+        {% if user.is_admin_role %}
+          <p><svg class="icon maroon"><use href="#i-cap"/></svg> Administrator</p>
+          <p><svg class="icon maroon"><use href="#i-id"/></svg> Admin ID: {{ user.school_id|default:"—" }}</p>
+          <p><svg class="icon maroon"><use href="#i-calendar"/></svg> Member Since <span class="member-pill">{{ user.date_joined|date:"F j, Y" }}</span></p>
+          <span class="badge">ACTIVE</span>
+        {% else %}
+          <p><svg class="icon maroon"><use href="#i-cap"/></svg> {{ user.course|default:"No course yet" }}</p>
+          <p><svg class="icon maroon"><use href="#i-id"/></svg> Student ID: {{ user.school_id|default:"—" }}</p>
+          <span class="badge">ENROLLED</span>
+        {% endif %}
+      </div>
+      <div>
+        <p><svg class="icon maroon"><use href="#i-mail"/></svg> {{ user.email }}</p>
+        <p><svg class="icon maroon"><use href="#i-pin"/></svg> {{ user.address|default:"—" }}</p>
+        <p><svg class="icon maroon"><use href="#i-phone"/></svg> {{ user.contact_number|default:"—" }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if user.is_admin_role %}
+<h3 class="info-title">Personal Information</h3>
+<div class="info-panel">
+  <div class="admin-info-grid">
+    <dl>
+      <dt>Full name</dt><dd>{{ user.full_name }}</dd>
+      <dt>Age</dt><dd>{{ user.age|default_if_none:"—" }}</dd>
+      <dt>Gender</dt><dd>{{ user.gender|default:"—" }}</dd>
+      <dt>Date of Birth</dt><dd>{% if user.birthdate %}{{ user.birthdate|date:"F j, Y" }}{% else %}—{% endif %}</dd>
+    </dl>
+    <dl>
+      <dt>Email Address</dt><dd>{{ user.email }}</dd>
+      <dt>Contact Number</dt><dd>{{ user.contact_number|default:"—" }}</dd>
+      <dt>Address</dt><dd>{{ user.address|default:"—" }}</dd>
+    </dl>
+  </div>
+  <div class="panel-buttons">
+    <button type="button" class="btn btn-maroon" data-open-dialog="profileDialog"><svg class="icon sm"><use href="#i-edit"/></svg> Edit Profile</button>
+    <button type="button" class="btn btn-maroon" data-open-dialog="pwDialog">Change Password</button>
+  </div>
+</div>
+{% else %}
+<div class="info-cols">
+  <div>
+    <h3 class="info-title">Personal Information</h3>
+    <div class="info-panel">
+      <dl>
+        <dt>Full name</dt><dd>{{ user.full_name }}</dd>
+        {% if not user.is_admin_role %}
+          <dt>Age</dt><dd>{{ user.age|default_if_none:"—" }}</dd>
+          <dt>Gender</dt><dd>{{ user.gender|default:"—" }}</dd>
+          <dt>Date of Birth</dt><dd>{% if user.birthdate %}{{ user.birthdate|date:"F j, Y" }}{% else %}—{% endif %}</dd>
+        {% endif %}
+        <dt>Address</dt><dd>{{ user.address|default:"—" }}</dd>
+      </dl>
+    </div>
+  </div>
+  {% if not user.is_admin_role %}
+  <div>
+    <h3 class="info-title">Academic Information</h3>
+    <div class="info-panel">
+      <dl>
+        <dt>Course / Program</dt><dd>{{ user.course|default:"—" }}</dd>
+        <dt>Academic Year</dt><dd>{{ user.academic_year|default:"—" }}</dd>
+        <dt>Year Level</dt><dd>{{ user.year_level|default:"—" }}</dd>
+        <dt>Section</dt><dd>{{ user.section|default:"—" }}</dd>
+        <dt>Tasks completed</dt><dd>{{ stats.done }} of {{ stats.total }}</dd>
+      </dl>
+    </div>
+  </div>
+  {% endif %}
+</div>
+
+{% endif %}
+
+{% if not user.is_admin_role %}
+<div class="bottom-bar">
+  <button type="button" class="btn btn-cream" data-open-dialog="pwDialog">Change Password</button>
+  <button type="button" class="btn btn-maroon" data-open-dialog="profileDialog"><svg class="icon sm"><use href="#i-edit"/></svg> Edit Profile</button>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block modals %}
+<dialog id="profileDialog" class="modal wide-modal">
+  <form method="post" action="{% url 'profile_edit' %}" class="modal-form">
+    {% csrf_token %}
+    <h2 class="modal-title plain">Edit Profile</h2>
+    <div class="form-grid">
+      {% for f in form %}
+        <div class="field"><label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}</div>
+      {% endfor %}
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-cream" data-close>Cancel</button>
+      <button type="submit" class="btn btn-maroon">Save Changes</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="pwDialog" class="modal">
+  <form method="post" action="{% url 'change_password' %}" class="modal-form">
+    {% csrf_token %}
+    <h2 class="modal-title plain">Change Password</h2>
+    {% for f in pw_form %}
+      <div class="field pw">
+        <label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}
+        <button type="button" class="eye" data-toggle-pw aria-label="Show or hide password">
+          <svg class="icon eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        <svg class="icon eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+           <line x1="1" y1="1" x2="23" y2="23"/>
+          </svg>
+        </button>
+      </div>
+    {% endfor %}
+    <div class="modal-actions">
+      <button type="button" class="btn btn-cream" data-close>Cancel</button>
+      <button type="submit" class="btn btn-maroon">Save</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}

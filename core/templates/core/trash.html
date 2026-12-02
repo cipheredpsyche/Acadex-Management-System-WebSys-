@@ -1,0 +1,49 @@
+{% extends 'core/base_app.html' %}
+{% block title %}Trash Bin{% endblock %}
+{% block page_head %}<section class="page-head"><h1>Trash Bin</h1></section>{% endblock %}
+{% block content %}
+<p class="lead small">Deleted {% if user.is_admin_role %}tasks and students{% else %}tasks{% endif %} stay here until you restore or permanently delete them.</p>
+{% if user.is_admin_role %}<h3 class="info-title">Deleted Tasks</h3>{% endif %}
+{% for t in tasks %}
+  <div class="row trash-row">
+    <div class="r-main"><strong>{{ t.title }}</strong>
+      <small>{{ t.subject.name }} &middot; due {{ t.due_date|date:"F j, Y" }}{% if user.is_admin_role %} &middot; {{ t.student.full_name }}{% endif %}
+        &middot; deleted {{ t.deleted_at|date:"M j, Y" }}</small></div>
+    <button type="button" class="btn btn-maroon btn-sm"
+            data-confirm data-confirm-title="Confirm Restoration"
+            data-confirm-text="Restore “{{ t.title }}”? It will appear in the task list again."
+            data-confirm-action="{% url 'task_restore' t.pk %}" data-confirm-yes="Restore">Restore</button>
+    <button type="button" class="icon-btn danger" title="Delete permanently"
+            data-confirm data-confirm-title="Delete permanently?"
+            data-confirm-text="“{{ t.title }}” will be gone for good. This cannot be undone."
+            data-confirm-action="{% url 'task_purge' t.pk %}" data-confirm-yes="Delete">
+      <svg class="icon"><use href="#i-trash"/></svg></button>
+  </div>
+{% empty %}
+  <div class="empty">{% if user.is_admin_role %}No deleted tasks.{% else %}The trash bin is empty.{% endif %}</div>
+{% endfor %}
+
+{% if user.is_admin_role %}
+<h3 class="info-title" style="margin-top:26px">Deleted Students</h3>
+{% for s in students %}
+  <div class="row trash-row">
+    <div class="r-main"><strong>{{ s.full_name }}</strong>
+      <small>ID {{ s.school_id|default:"—" }} &middot; {{ s.email }} &middot; deleted {{ s.deleted_at|date:"M j, Y" }}</small></div>
+    <button type="button" class="btn btn-maroon btn-sm"
+            data-confirm data-confirm-title="Confirm Restoration"
+            data-confirm-text="Restore {{ s.full_name }}? Their account and tasks will be active again."
+            data-confirm-action="{% url 'student_restore' s.pk %}" data-confirm-yes="Restore">Restore</button>
+    <button type="button" class="icon-btn danger" title="Delete permanently"
+            data-confirm data-confirm-title="Delete permanently?"
+            data-confirm-text="{{ s.full_name }} and all of their tasks will be gone for good. This cannot be undone."
+            data-confirm-action="{% url 'student_purge' s.pk %}" data-confirm-yes="Delete">
+      <svg class="icon"><use href="#i-trash"/></svg></button>
+  </div>
+{% empty %}
+  <div class="empty">No deleted students.</div>
+{% endfor %}
+{% endif %}
+<div class="bottom-bar">
+  <a class="btn btn-cream" href="{% if user.is_admin_role %}{% url 'admin_settings' %}{% else %}{% url 'tasks' %}{% endif %}">&larr; Back</a>
+</div>
+{% endblock %}
