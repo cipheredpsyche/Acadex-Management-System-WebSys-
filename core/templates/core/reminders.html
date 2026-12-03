@@ -20,25 +20,27 @@
 
 <div class="pad-top rem-list" style="display:flex;flex-direction:column;gap:24px">
 
-  {% if overdue %}
   <section>
     <h2 class="section-title" style="color:#991b1b">Overdue</h2>
-    <div class="table-head maroon-soft"><span>Task Title</span><span>Subject</span><span>Due Date</span><span>Status</span></div>
-    {% for t in overdue %}
-      <div class="trow">
-        <span class="bold">{{ t.title }}</span>
-        <span class="c">{{ t.subject.name }}</span>
-        <span class="c late">{{ t.due_date|date:"M j, Y" }}</span>
-        <form method="post" action="{% url 'task_status' t.pk %}" class="status-form">
-          {% csrf_token %}<input type="hidden" name="next" value="reminders">
-          <select name="status" class="pill pill-{{ t.status_class }}" onchange="this.form.submit()" aria-label="Status">
-            {% for value, label in status_choices %}<option value="{{ value }}" {% if value == t.status %}selected{% endif %}>{{ label }}</option>{% endfor %}
-          </select>
-        </form>
-      </div>
-    {% endfor %}
+    {% if overdue %}
+      <div class="table-head maroon-soft"><span>Task Title</span><span>Subject</span><span>Due Date</span><span>Status</span></div>
+      {% for t in overdue %}
+        <div class="trow">
+          <span class="bold">{{ t.title }}</span>
+          <span class="c">{{ t.subject.name }}</span>
+          <span class="c late">{{ t.due_date|date:"M j, Y" }}</span>
+          <form method="post" action="{% url 'task_status' t.pk %}" class="status-form">
+            {% csrf_token %}<input type="hidden" name="next" value="reminders">
+            <select name="status" class="pill pill-{{ t.status_class }}" onchange="this.form.submit()" aria-label="Status">
+              {% for value, label in status_choices %}<option value="{{ value }}" {% if value == t.status %}selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select>
+          </form>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty">No overdue tasks.</div>
+    {% endif %}
   </section>
-  {% endif %}
 
   <section>
     <h2 class="section-title">Due Today</h2>

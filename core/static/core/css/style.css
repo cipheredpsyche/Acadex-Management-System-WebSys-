@@ -238,7 +238,6 @@ select.pill{cursor:pointer;padding:7px 14px;min-width:142px;outline:0}
 select.pill option{background:#fff;color:var(--ink);font-weight:600;padding:8px}
 
 /* task list */
-/* task list */
 .task-list{display:flex;flex-direction:column;gap:0}
 .trow{background:#fff;border-radius:10px;padding:16px 20px;margin-bottom:12px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr 44px;gap:10px;align-items:center;box-shadow:var(--shadow);font-size:14px}
 .trow.six{grid-template-columns:1.3fr 1fr 1fr 1fr 1.2fr 44px;padding:14px 16px;font-size:13px}
@@ -247,7 +246,6 @@ select.pill option{background:#fff;color:var(--ink);font-weight:600;padding:8px}
 .bottom-bar{display:flex;justify-content:space-between;align-items:center;margin-top:28px;gap:12px}
 .bottom-bar.right{justify-content:flex-end}
 .trash-link{color:var(--maroon)}
-.task-list + .bottom-bar{position:fixed;left:298px;right:36px;bottom:28px;margin-top:0;z-index:10}
 
 /* subjects */
 .subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,330px));gap:30px 60px;padding:2px 0 0}
@@ -306,7 +304,9 @@ dl{margin:0}dt{font-weight:700;font-size:14px;margin-top:12px}dd{margin:2px 0 0;
 .cat-btn{display:block;background:var(--cream);border:2px solid var(--maroon);border-radius:10px;padding:11px 12px;text-align:center;font-weight:700;font-size:15px;color:#111;text-decoration:none;margin-bottom:10px;transition:.15s}
 .cat-btn:hover,.cat-btn.on{background:var(--maroon);color:#fff}
 .manage-cat-btn{display:flex;justify-content:center;width:100%;margin-top:14px;padding:12px 16px;font-size:14px;border-radius:10px}
-.filter-bar{display:flex;gap:20px;position:absolute;left:36px;right:36px;bottom:20px}
+.page-head:has(.filter-bar){min-height:165px;padding-bottom:62px}
+.page-head:has(.filter-bar) + .content .pad-top{padding-top:8px}
+.filter-bar{display:flex;gap:20px;position:absolute;left:36px;right:36px;bottom:16px}
 .searchbox{flex:1;display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:0 16px;color:var(--maroon)}
 .searchbox input{flex:1;border:0;outline:0;background:transparent;padding:14px 0;font-size:16px;color:var(--ink)}
 .section-select{width:230px;border:0;border-radius:14px;padding:14px 16px;font-size:16px;background:#fff;cursor:pointer}

@@ -57,11 +57,10 @@
 </section>
 <section class="doc-container" style="max-width: 960px; margin: 40px auto; padding: 0 24px; color: var(--maroon);">
   <h1 style="font: 700 36px/1.2 var(--serif); margin-bottom: 8px;">System Documentation</h1>
-  <p style="margin-bottom: 32px; opacity: 0.85;">Acadex Management System — Overview, Functionalities, Scope, and AI Prompt</p>
 
   <div style="background: #fff; border: 1px solid rgba(97, 2, 26, 0.15); border-radius: 14px; padding: 28px; margin-bottom: 24px;">
     <h2 style="font: 700 24px/1.3 var(--serif); margin-top: 0;">Introduction</h2>
-    <p style="line-height: 1.6; text-align: justify;">
+    <p style="line-height: 1.6; text-align: justify; margin-bottom: 0;">
       The Acadex Management System is a web application designed for students and school administrators. It addresses the challenges of organizing academic tasks, monitoring deadlines, and managing student records by allowing students to track their tasks and academic progress for each subject, while providing administrators with a centralized platform to manage student accounts, subjects, and enrollments.
     </p>
   </div>
@@ -78,61 +77,114 @@
         </tr>
       </thead>
       <tbody>
+        <!-- Public -->
+        <tr style="border-bottom: 1px solid rgba(97, 2, 26, 0.1);">
+          <td style="padding: 16px 14px; vertical-align: top;">
+            <span style="display: inline-block; background: #fcf0dc; color: var(--maroon); border: 1px solid rgba(97, 2, 26, 0.2); font-weight: 600; font-size: 12.5px; padding: 4px 12px; border-radius: 999px;">Public</span>
+          </td>
+          <td style="padding: 16px 14px; vertical-align: top; font-weight: 700;">Informational Portal &amp; Contact Form</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Browse the system overview on Home and About Us, and submit visitor inquiries through the Contact Us form.</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Visitors learn about Acadex, and submitted inquiries are saved straight to the administrator's dashboard.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(97, 2, 26, 0.1);">
+          <td style="padding: 16px 14px; vertical-align: top;">
+            <span style="display: inline-block; background: #fcf0dc; color: var(--maroon); border: 1px solid rgba(97, 2, 26, 0.2); font-weight: 600; font-size: 12.5px; padding: 4px 12px; border-radius: 999px;">Public</span>
+          </td>
+          <td style="padding: 16px 14px; vertical-align: top; font-weight: 700;">Role-Based Sign-In &amp; Password Reset</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Log in using either a School ID or email address, or submit a Forgot Password request when locked out.</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Users are routed to their respective dashboard; password reset requests alert the administrator for assistance.</td>
+        </tr>
+
+        <!-- Student -->
         <tr style="border-bottom: 1px solid rgba(97, 2, 26, 0.1);">
           <td style="padding: 16px 14px; vertical-align: top;">
             <span style="display: inline-block; background: #f8ede8; color: var(--maroon); font-weight: 600; font-size: 12.5px; padding: 4px 12px; border-radius: 999px;">Student</span>
           </td>
-          <td style="padding: 16px 14px; vertical-align: top; font-weight: 700;">Sign up and log in</td>
-          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Register a student account or log in using their School ID or email and password, then log out securely.</td>
-          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">The student is redirected to their personal dashboard. Invalid or missing credentials show a clear error message.</td>
+          <td style="padding: 16px 14px; vertical-align: top; font-weight: 700;">Account Access &amp; Profile</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Log in via School ID or email, view academic profile details, upload a profile photo, edit personal info, and change passwords.</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Profile and credential updates save immediately while keeping the student's session active and secure.</td>
         </tr>
         <tr style="border-bottom: 1px solid rgba(97, 2, 26, 0.1);">
           <td style="padding: 16px 14px; vertical-align: top;">
             <span style="display: inline-block; background: #f8ede8; color: var(--maroon); font-weight: 600; font-size: 12.5px; padding: 4px 12px; border-radius: 999px;">Student</span>
           </td>
-          <td style="padding: 16px 14px; vertical-align: top; font-weight: 700;">Manage academic tasks</td>
-          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Add, edit, filter, and update tasks with a subject category, title, due date, and status (Pending, In Progress, or Completed).</td>
-          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Tasks are saved to MySQL and immediately appear on the dashboard and task list with updated status badges.</td>
+          <td style="padding: 16px 14px; vertical-align: top; font-weight: 700;">Student Dashboard</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">View a personalized overview of total tasks, tasks due within the next seven days, completed tasks, and upcoming deadlines.</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Summary cards and the four nearest upcoming deadlines update dynamically as task records change.</td>
         </tr>
         <tr style="border-bottom: 1px solid rgba(97, 2, 26, 0.1);">
           <td style="padding: 16px 14px; vertical-align: top;">
             <span style="display: inline-block; background: #f8ede8; color: var(--maroon); font-weight: 600; font-size: 12.5px; padding: 4px 12px; border-radius: 999px;">Student</span>
           </td>
-          <td style="padding: 16px 14px; vertical-align: top; font-weight: 700;">Trash bin &amp; recovery</td>
-          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Delete tasks to move them to the trash bin, then restore accidentally deleted items or permanently remove them.</td>
-          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Restored tasks return to the active task list intact; permanently deleted tasks are removed from the database.</td>
+          <td style="padding: 16px 14px; vertical-align: top; font-weight: 700;">Task Management (My Tasks)</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Create, edit, and filter tasks (All, Due Soon, Completed), assign subjects, update statuses (Pending, In Progress, Completed), and move unwanted tasks to a personal trash bin.</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Tasks save to the database with updated status badges, while trashed items can be restored or permanently purged.</td>
         </tr>
         <tr style="border-bottom: 1px solid rgba(97, 2, 26, 0.1);">
           <td style="padding: 16px 14px; vertical-align: top;">
             <span style="display: inline-block; background: #f8ede8; color: var(--maroon); font-weight: 600; font-size: 12.5px; padding: 4px 12px; border-radius: 999px;">Student</span>
           </td>
-          <td style="padding: 16px 14px; vertical-align: top; font-weight: 700;">Track subjects &amp; progress</td>
-          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">View subject cards, completion progress bars, total completed/scheduled subjects, and upcoming deadlines.</td>
-          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Completion counts and progress bars update automatically whenever tasks are added, completed, or removed.</td>
+          <td style="padding: 16px 14px; vertical-align: top; font-weight: 700;">Monthly Calendar</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">View tasks plotted on a monthly Sunday–Saturday calendar grid by due date and navigate across previous or upcoming months.</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Tasks appear on their exact due dates with color-coded status pills and current-day highlighting.</td>
         </tr>
         <tr style="border-bottom: 1px solid rgba(97, 2, 26, 0.1);">
           <td style="padding: 16px 14px; vertical-align: top;">
             <span style="display: inline-block; background: #f8ede8; color: var(--maroon); font-weight: 600; font-size: 12.5px; padding: 4px 12px; border-radius: 999px;">Student</span>
           </td>
-          <td style="padding: 16px 14px; vertical-align: top; font-weight: 700;">Profile &amp; password request</td>
-          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Update personal profile information, change their password, or submit a forgot-password request if locked out.</td>
-          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Profile and password updates save immediately; forgot-password requests notify the administrator for reset assistance.</td>
+          <td style="padding: 16px 14px; vertical-align: top; font-weight: 700;">Smart Reminders</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Monitor urgent deadlines grouped into Overdue, Due Today, Due Tomorrow, and Due Later This Week, and update task statuses inline.</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Urgent tasks are prioritized automatically and cleared from reminders as soon as they are marked Completed.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(97, 2, 26, 0.1);">
+          <td style="padding: 16px 14px; vertical-align: top;">
+            <span style="display: inline-block; background: #f8ede8; color: var(--maroon); font-weight: 600; font-size: 12.5px; padding: 4px 12px; border-radius: 999px;">Student</span>
+          </td>
+          <td style="padding: 16px 14px; vertical-align: top; font-weight: 700;">Subjects &amp; Academic Progress</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Track task completion percentages per subject, view completed versus scheduled subjects, and check upcoming semester deadlines.</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Subject cards and visual progress bars recalculate automatically whenever tasks are added, completed, or removed.</td>
+        </tr>
+
+        <!-- Admin -->
+        <tr style="border-bottom: 1px solid rgba(97, 2, 26, 0.1);">
+          <td style="padding: 16px 14px; vertical-align: top;">
+            <span style="display: inline-block; background: var(--maroon); color: #fff; font-weight: 600; font-size: 12.5px; padding: 4px 12px; border-radius: 999px;">Admin</span>
+          </td>
+          <td style="padding: 16px 14px; vertical-align: top; font-weight: 700;">Admin Dashboard &amp; Live Notifications</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Monitor system-wide student and task counts, view new or deactivated accounts, and review password reset requests and Contact Us messages.</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Unread badges highlight pending resets and new messages, with one-click Mark as Read and soft-delete controls.</td>
         </tr>
         <tr style="border-bottom: 1px solid rgba(97, 2, 26, 0.1);">
           <td style="padding: 16px 14px; vertical-align: top;">
             <span style="display: inline-block; background: var(--maroon); color: #fff; font-weight: 600; font-size: 12.5px; padding: 4px 12px; border-radius: 999px;">Admin</span>
           </td>
-          <td style="padding: 16px 14px; vertical-align: top; font-weight: 700;">Manage student records</td>
-          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Add new students, edit student details, search records, deactivate or delete accounts, and issue temporary passwords.</td>
-          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Student account statuses and credentials update in MySQL, and temporary passwords allow locked-out students to log in.</td>
+          <td style="padding: 16px 14px; vertical-align: top; font-weight: 700;">Manage Tasks &amp; Subject Categories</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Search and filter all student tasks by keyword, status (Active, Pending, In Progress, Completed, Overdue), or subject, and add, edit, or delete categories.</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Task status changes and updated subject categories apply immediately across all student task forms and views.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(97, 2, 26, 0.1);">
+          <td style="padding: 16px 14px; vertical-align: top;">
+            <span style="display: inline-block; background: var(--maroon); color: #fff; font-weight: 600; font-size: 12.5px; padding: 4px 12px; border-radius: 999px;">Admin</span>
+          </td>
+          <td style="padding: 16px 14px; vertical-align: top; font-weight: 700;">Student Directory Management</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Search and filter students by section, register new accounts with automatic age calculation from birthdate, edit records, toggle active status, and issue temporary reset passwords.</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Student credentials and statuses update in the database, and temporary passwords allow locked-out students to sign back in.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(97, 2, 26, 0.1);">
+          <td style="padding: 16px 14px; vertical-align: top;">
+            <span style="display: inline-block; background: var(--maroon); color: #fff; font-weight: 600; font-size: 12.5px; padding: 4px 12px; border-radius: 999px;">Admin</span>
+          </td>
+          <td style="padding: 16px 14px; vertical-align: top; font-weight: 700;">School Settings &amp; Centralized Trash Bin</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Configure institution name, academic year, active semester, and default task priority/status, and restore or permanently purge deleted tasks, students, and messages.</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">System defaults apply to new tasks, and soft-deleted items can be safely recovered or permanently cleared from one central trash bin.</td>
         </tr>
         <tr>
           <td style="padding: 16px 14px; vertical-align: top;">
             <span style="display: inline-block; background: var(--maroon); color: #fff; font-weight: 600; font-size: 12.5px; padding: 4px 12px; border-radius: 999px;">Admin</span>
           </td>
-          <td style="padding: 16px 14px; vertical-align: top; font-weight: 700;">Categories, tasks &amp; settings</td>
-          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Create, rename, or delete subject categories, monitor all student tasks, and configure the active academic year and semester.</td>
-          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Updated subject categories and semester settings apply across the system for all student task forms and progress views.</td>
+          <td style="padding: 16px 14px; vertical-align: top; font-weight: 700;">Admin Profile Management</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">View administrator account details, upload a profile photo, edit personal information, and change the administrator password.</td>
+          <td style="padding: 16px 14px; vertical-align: top; text-align: justify;">Administrator profile details and password changes save immediately without interrupting the active session.</td>
         </tr>
       </tbody>
     </table>
@@ -142,13 +194,16 @@
     <h2 style="font: 700 24px/1.3 var(--serif); margin-top: 0;">Scope and Limitations</h2>
     <h3 style="font-size: 18px; margin-bottom: 8px;">Scope</h3>
     <p style="line-height: 1.6; margin-bottom: 16px; text-align: justify;">
-      The system is a web-based task management system designed for students and administrators of a single school. It supports two types of accounts: student and administrator. A student logs in using their School ID or email. Once logged in, they can add, edit, and delete their tasks, and each task has a subject, title, due date, and status. Deleted tasks go to a trash bin first, so a student can restore them if they deleted a task by mistake. Students can also check their subjects, their progress, and their upcoming deadlines, and they can update their profile and change their password. The administrator manages student records—adding new students, editing their information, deactivating or deleting accounts, and searching for students—alongside viewing all tasks, managing subject categories, configuring school settings (academic year and semester), and issuing temporary passwords for reset requests. All records are stored in a MySQL database.
+      Acadex is a web-based academic task and student management system built with Django and SQLite (with optional local MySQL/XAMPP support) for Colegio de Kidapawan, Inc. It serves two main user roles—Students and Administrators—alongside public informational pages (Home, About Us, and Contact Us). The system covers task organization, deadline tracking, monthly calendar scheduling, in-app deadline reminders, subject progress monitoring, and centralized student account administration. It manages and stores user profiles, subject categories, student tasks (with due dates, priorities, and statuses), school-wide semester settings, password reset requests, and public contact messages, complete with a soft-delete trash bin for recovering deleted records.
     </p>
 
     <h3 style="font-size: 18px; margin-bottom: 8px;">Limitations</h3>
-    <p style="line-height: 1.6; margin-bottom: 0; text-align: justify;">
-      The system runs locally on the computer hosting the XAMPP server and MySQL database rather than a public web host. It is built for a single school and does not include grading, attendance tracking, file uploads, or direct user-to-user messaging. Automated password-reset emails, real-time push notifications, third-party social logins (Facebook, Google, Apple), and a native mobile application are outside the scope of the current version. Because the system does not send emails, students who forget their password must request a temporary password from the administrator, while an administrator password reset requires terminal access on the host server.
-    </p>
+    <ul style="line-height: 1.65; margin: 0; padding-left: 20px; text-align: justify;">
+      <li style="margin-bottom: 8px;"><strong>Controlled Account Creation &amp; Login:</strong> Public student self-registration is disabled so only administrators can add student accounts, and the Google, Facebook, and Apple sign-in buttons serve only as UI placeholders rather than live OAuth logins.</li>
+      <li style="margin-bottom: 8px;"><strong>In-App Notifications Only:</strong> Deadline reminders and password reset alerts appear inside the web dashboard rather than through automated SMS, push notifications, or scheduled background emails unless an external SMTP service is configured.</li>
+      <li style="margin-bottom: 8px;"><strong>No File Submissions or LMS Syncing:</strong> The task tracker records task titles, subjects, due dates, priorities, and statuses, but does not support homework file uploads, grading, or external Learning Management System (LMS) integration.</li>
+      <li style="margin-bottom: 0;"><strong>Local Media Storage:</strong> Uploaded profile photos are saved locally in the <code>media/</code> directory, meaning cloud deployments on platforms like Render require external storage or PostgreSQL to persist uploaded files across restarts.</li>
+    </ul>
   </div>
 
   <div style="background: #fff; border: 1px solid rgba(97, 2, 26, 0.15); border-radius: 14px; padding: 28px;">
@@ -157,11 +212,11 @@
       These are the prompts we used to ask the AI to help build our system, with their original wording and spelling.
     </p>
     <div style="background: #f8f4f2; border: 1px solid rgba(97, 2, 26, 0.12); border-radius: 12px; padding: 22px 24px; font-size: 14.5px; line-height: 1.65;">
-      <p style="margin-top: 0; margin-bottom: 18px; white-space: pre-wrap;">Prompt 1:
-Paste your first exact prompt here, keeping its original wording and spelling.</p>
+      <p style="margin-top: 0; margin-bottom: 18px; white-space: pre-wrap;"><strong>Prompt 1:</strong> Can you make the code for this in visual studio, we already have the design in figma for our system, we just need to make the functions work including the buttons and everything, and also make the database for this in xampp php my local admin. Plus for educational purposes, after you have given the file for the code and the file for the database, can you put out the instructions for the code and for the database step by step guide so that way we know how it was made. our login code, I think we need to change it because its not the same to our figma design. https://github.com/cipheredpsyche/Acadex-Management-System.git https://www.figma.com/design/Lw1UhWAH3vsNpEZDTooWH5/MCO1-Figma-Output-Design?node-id=0-1&amp;t=JW3oreMxOMkwLil6-1 I want to change a few designs though. Like the add task in our figma, I want to change it to the same to picture in this file named "add task". I also want to add another thing, the date add new student pic in the file, i also want to make it another functionality so the admin can select the birthdate easier.</p>
 
-      <p style="margin: 0; white-space: pre-wrap;">Prompt 2:
-Paste your second exact prompt here (or delete this paragraph if you only used one prompt).</p>
+      <p style="margin-top: 0; margin-bottom: 18px; white-space: pre-wrap;"><strong>Prompt 2:</strong> Continue</p>
+
+      <p style="margin: 0; white-space: pre-wrap;"><strong>Prompt 3:</strong> I also want to add a feature in the admin and student dashboards wherein there's a reminder that they'll get notified about important tasks so that they won't miss a deadline.</p>
     </div>
   </div>
 </section>

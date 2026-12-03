@@ -5,6 +5,8 @@
 {% endblock %}
 {% block content %}
 <style>
+  .page-head { padding: 34px 36px; min-height: auto; }
+  .page-head + .content { padding-top: 22px; }
   .cal-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
   .cal-nav { display:flex; align-items:center; gap:8px; }
   .cal-grid { display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,.06); border:1px solid #e5dcd7; }
@@ -23,7 +25,7 @@
   @media (max-width: 780px) { .cal-cell { min-height:80px; padding:5px; } .cal-task { font-size:11px; padding:3px 5px; } }
 </style>
 
-<div class="pad-top">
+<div>
   <div class="cal-bar">
     <h2 class="section-title" style="margin:0">{{ month_name }} {{ year }}</h2>
     <div class="cal-nav">
