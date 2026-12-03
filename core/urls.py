@@ -33,6 +33,8 @@ urlpatterns = [
     path('tasks/<int:pk>/status/', views.task_status, name='task_status'),
     path('subjects/', views.subjects, name='subjects'),
     path('progress/', views.progress, name='progress'),
+    path('calendar/', views.student_calendar, name='calendar'),
+    path('reminders/', views.student_reminders, name='reminders'),
 
     # ---- administrator
     path('manage/tasks/', views.admin_tasks, name='admin_tasks'),
@@ -49,4 +51,5 @@ urlpatterns = [
     path('manage/categories/add/', views.category_save, name='category_add'),
     path('manage/categories/<int:pk>/edit/', views.category_save, name='category_edit'),
     path('manage/categories/<int:pk>/delete/', views.category_delete, name='category_delete'),
+    path('manage/messages/<int:pk>/read/', views.contact_message_read, name='contact_message_read'),
 ]

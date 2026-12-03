@@ -16,10 +16,7 @@
 <div class="task-list">
 {% for t in tasks %}
   <div class="trow">
-    <button type="button" class="linklike bold" data-edit-task
-            data-action="{% url 'task_edit' t.pk %}" data-subject="{{ t.subject.name }}"
-            data-title="{{ t.title }}" data-due="{{ t.due_date|date:'Y-m-d' }}" data-status="{{ t.status }}"
-            title="Click to edit">{{ t.title }}</button>
+    <span class="bold">{{ t.title }}</span>
     <span class="c">{{ t.subject.name }}</span>
     <span class="c{% if t.is_overdue %} late{% endif %}">{{ t.due_date|date:"F j, Y" }}</span>
     <form method="post" action="{% url 'task_status' t.pk %}" class="status-form">
@@ -28,11 +25,25 @@
         {% for value, label in status_choices %}<option value="{{ value }}" {% if value == t.status %}selected{% endif %}>{{ label }}</option>{% endfor %}
       </select>
     </form>
-    <button type="button" class="icon-btn danger" title="Delete"
-            data-confirm data-confirm-title="Delete this task?"
-            data-confirm-text="“{{ t.title }}” will be moved to the trash bin. You can restore it later."
-            data-confirm-action="{% url 'task_delete' t.pk %}" data-confirm-yes="Delete">
-      <svg class="icon"><use href="#i-trash"/></svg></button>
+    <div style="display:flex;align-items:center;gap:8px;justify-content:flex-end">
+      <button type="button" class="icon-btn" title="Edit task" aria-label="Edit task"
+              data-edit-task
+              data-action="{% url 'task_edit' t.pk %}"
+              data-subject="{{ t.subject.name }}"
+              data-title="{{ t.title }}"
+              data-due="{{ t.due_date|date:'Y-m-d' }}"
+              data-status="{{ t.status }}">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"/>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+        </svg>
+      </button>
+      <button type="button" class="icon-btn danger" title="Delete"
+              data-confirm data-confirm-title="Delete this task?"
+              data-confirm-text="“{{ t.title }}” will be moved to the trash bin. You can restore it later."
+              data-confirm-action="{% url 'task_delete' t.pk %}" data-confirm-yes="Delete">
+        <svg class="icon"><use href="#i-trash"/></svg></button>
+    </div>
   </div>
 {% empty %}
   <div class="empty">{% if flt %}No tasks to show here yet.{% else %}No tasks yet. Click “Add Task” to create your first one.{% endif %}</div>

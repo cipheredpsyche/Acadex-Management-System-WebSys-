@@ -74,18 +74,16 @@
     <div class="form-grid two-cols">
       <div>
         <div class="field"><label for="{{ form.full_name.id_for_label }}">Full name</label>{{ form.full_name }}</div>
-        <div class="field"><label for="ageField">Age <small>(calculated from date of birth)</small></label>
-          <input type="text" id="ageField" class="input" value="" readonly tabindex="-1" placeholder="—"></div>
+        <div class="field"><label for="{{ form.age.id_for_label }}">Age</label>{{ form.age }}</div>
         <div class="field"><label for="{{ form.gender.id_for_label }}">Gender</label>{{ form.gender }}</div>
         <div class="field"><label for="{{ form.birthdate.id_for_label }}">Date of Birth</label>
-          <div class="date-wrap">{{ form.birthdate }}
-            <button type="button" class="date-btn" data-open-date aria-label="Open calendar"><svg class="icon"><use href="#i-calendar"/></svg></button></div>
-          <div class="quickpick" id="dobQuick" aria-label="Quick date of birth picker">
-            <span>Quick pick:</span>
-            <select id="qpMonth" aria-label="Month"></select>
-            <select id="qpDay" aria-label="Day"></select>
-            <select id="qpYear" aria-label="Year"></select>
-          </div></div>
+        <div class="date-wrap">{{ form.birthdate }}
+          <button type="button" class="date-btn" data-open-date aria-label="Open calendar"><svg class="icon"><use href="#i-calendar"/></svg></button></div>
+        <div class="quickpick" id="dobQuick" style="display:none" aria-hidden="true">
+          <select id="qpMonth"></select>
+          <select id="qpDay"></select>
+          <select id="qpYear"></select>
+        </div></div>
         <div class="field"><label for="{{ form.address.id_for_label }}">Address</label>{{ form.address }}</div>
         <div class="field"><label for="{{ form.email.id_for_label }}">Email Address</label>{{ form.email }}</div>
         <div class="field"><label for="{{ form.contact_number.id_for_label }}">Contact Number</label>{{ form.contact_number }}</div>
@@ -96,7 +94,18 @@
         <div class="field"><label for="{{ form.year_level.id_for_label }}">Year Level</label>{{ form.year_level }}</div>
         <div class="field"><label for="{{ form.section.id_for_label }}">Section</label>{{ form.section }}</div>
         <div class="field"><label for="{{ form.school_id.id_for_label }}">Student ID</label>{{ form.school_id }}</div>
-        <div class="field"><label for="{{ form.password.id_for_label }}" id="pwLabel">Password</label>{{ form.password }}</div>
+        <div class="field pw">
+          <label for="{{ form.password.id_for_label }}" id="pwLabel">Password</label>
+          {{ form.password }}
+          <button type="button" class="eye" aria-label="Show password"
+                  onclick="const i=document.getElementById('{{ form.password.id_for_label }}');const s=i.type==='password';i.type=s?'text':'password';this.querySelector('.eye-off').style.display=s?'none':'';">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+              <line class="eye-off" x1="2" y1="2" x2="22" y2="22"/>
+            </svg>
+          </button>
+        </div>
         <div class="modal-actions end">
           <button type="button" class="btn btn-cream" data-close>Cancel</button>
           <button type="submit" class="btn btn-maroon">Save Changes</button>

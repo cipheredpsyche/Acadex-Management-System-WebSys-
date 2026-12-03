@@ -3,24 +3,50 @@
 {% block page_head %}
 <section class="page-head tall"><h1>Manage Tasks</h1>
   <div class="stats stats-4 in-head">
-    <div class="stat"><strong>{{ students }}</strong><span>Students</span></div>
-    <div class="stat"><strong>{{ active }}</strong><span>Active Tasks</span></div>
-    <div class="stat"><strong>{{ completed }}</strong><span>Completed</span></div>
-    <div class="stat"><strong>{{ pending }}</strong><span>Pending</span></div>
+    <a class="stat" href="{% url 'admin_students' %}"><strong>{{ students }}</strong><span>Students</span></a>
+    <a class="stat" href="{% url 'admin_tasks' %}{% if status_filter != 'active' %}?status=active{% endif %}"><strong>{{ active }}</strong><span>Active Tasks</span></a>
+    <a class="stat" href="{% url 'admin_tasks' %}{% if status_filter != 'Completed' %}?status=Completed{% endif %}"><strong>{{ completed }}</strong><span>Completed</span></a>
+    <a class="stat" href="{% url 'admin_tasks' %}{% if status_filter != 'Pending' %}?status=Pending{% endif %}"><strong>{{ pending }}</strong><span>Pending</span></a>
   </div>
 </section>
 {% endblock %}
 {% block content %}
 <div class="manage-grid pad-top">
   <section>
-    <h2 class="section-title">Recent Activities{% if current %} <small class="muted">· {{ current }} <a href="{% url 'admin_tasks' %}">(clear)</a></small>{% endif %}</h2>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+      <h2 class="section-title" style="margin:0">Recent Activities{% if current %} <small class="muted">· {{ current }} <a href="{% url 'admin_tasks' %}{% if q or status_filter %}?{% if q %}q={{ q|urlencode }}{% endif %}{% if q and status_filter %}&{% endif %}{% if status_filter %}status={{ status_filter|urlencode }}{% endif %}{% endif %}">(clear)</a></small>{% endif %}</h2>
+
+      <form method="get" action="{% url 'admin_tasks' %}" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        {% if current %}
+          <input type="hidden" name="subject" value="{{ current }}">
+        {% endif %}
+
+        <input type="search" name="q" value="{{ q }}" class="input"
+               placeholder="Search task or student..."
+               style="width:215px;background:#fff;height:38px;padding:0 14px;font-size:14px">
+
+        <select name="status" class="input" onchange="this.form.submit()"
+                style="width:155px;background:#fff;height:38px;padding:0 12px;font-size:14px">
+          <option value="">All Statuses</option>
+          <option value="active" {% if status_filter == 'active' %}selected{% endif %}>Active Tasks</option>
+          {% for value, label in status_choices %}
+            <option value="{{ value }}" {% if status_filter == value %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+
+        {% if q or status_filter or current %}
+          <a href="{% url 'admin_tasks' %}" class="btn btn-cream" style="height:38px;padding:0 14px;display:inline-flex;align-items:center;font-size:14px">Reset</a>
+        {% endif %}
+      </form>
+    </div>
+
     <div class="table-head maroon-soft"><span>Task Title</span><span>Student</span><span>Subject</span><span>Due Date</span><span>Status</span><span></span></div>
     {% for t in tasks %}
       <div class="trow six">
         <span class="bold">{{ t.title }}</span>
         <span class="c">{{ t.student.full_name }}</span>
         <span class="c">{{ t.subject.name }}</span>
-        <span class="c">{{ t.due_date|date:"M j, Y" }}</span>
+        <span class="c{% if t.is_overdue %} late{% endif %}">{{ t.due_date|date:"M j, Y" }}</span>
         <form method="post" action="{% url 'task_status' t.pk %}" class="status-form">
           {% csrf_token %}
           <select name="status" class="pill pill-{{ t.status_class }}" onchange="this.form.submit()" aria-label="Status">
@@ -35,12 +61,14 @@
       </div>
     {% empty %}<div class="empty">No tasks found.</div>{% endfor %}
   </section>
+
   <aside>
-    <h2 class="section-title">Category</h2>
+    <h2 class="section-title">Categories</h2>
     {% for c in categories %}
-      <a class="cat-btn {% if current == c.name %}on{% endif %}" href="{% url 'admin_tasks' %}?subject={{ c.name|urlencode }}">{{ c.name }}</a>
+      <a class="cat-btn {% if current == c.name %}on{% endif %}"
+         href="{% url 'admin_tasks' %}?{% if current != c.name %}subject={{ c.name|urlencode }}{% endif %}{% if q %}{% if current != c.name %}&{% endif %}q={{ q|urlencode }}{% endif %}{% if status_filter %}{% if current != c.name or q %}&{% endif %}status={{ status_filter|urlencode }}{% endif %}">{{ c.name }}</a>
     {% empty %}<p class="muted">No categories yet.</p>{% endfor %}
-    <a class="view-all" href="{% url 'categories' %}">Manage categories</a>
+    <a class="btn btn-maroon manage-cat-btn" href="{% url 'categories' %}">Manage Categories</a>
   </aside>
 </div>
 {% endblock %}

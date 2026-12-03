@@ -1,4 +1,5 @@
 import secrets
+import calendar
 from datetime import date, timedelta
 from functools import wraps
 
@@ -14,8 +15,8 @@ from django.views.decorators.http import require_POST
 
 from .forms import (ContactForm, LoginForm, PhotoForm, ProfileForm, SettingsForm, SignupForm,
                     StudentForm, SubjectForm, TaskForm)
-from .models import (SECTIONS, STATUS_DONE, STATUS_PENDING, STATUSES, PasswordResetRequest, SchoolSettings,
-                     Subject, Task, User)
+from .models import (SECTIONS, STATUS_DONE, STATUS_PENDING, STATUSES, ContactMessage,
+                     PasswordResetRequest, SchoolSettings, Subject, Task, User)
 
 VALID_STATUSES = [s for s, _ in STATUSES]
 
@@ -154,6 +155,71 @@ def tasks(request):
         'trash_count': Task.all_objects.filter(student=request.user, deleted_at__isnull=False).count(),
     })
 
+@student_required
+def student_calendar(request):
+    today = date.today()
+    try:
+        year = int(request.GET.get('year', today.year))
+        month = int(request.GET.get('month', today.month))
+        if not (1 <= month <= 12):
+            raise ValueError
+    except ValueError:
+        year, month = today.year, today.month
+
+    month_tasks = (Task.objects
+                   .filter(student=request.user, due_date__year=year, due_date__month=month)
+                   .select_related('subject')
+                   .order_by('due_date'))
+
+    tasks_by_day = {}
+    for t in month_tasks:
+        tasks_by_day.setdefault(t.due_date.day, []).append(t)
+
+    cal = calendar.Calendar(firstweekday=6)  # Sunday start
+    weeks = []
+    for week in cal.monthdayscalendar(year, month):
+        weeks.append([
+            {
+                'day': d,
+                'is_today': (year == today.year and month == today.month and d == today.day),
+                'tasks': tasks_by_day.get(d, []) if d else [],
+            }
+            for d in week
+        ])
+
+    prev_year, prev_month = (year - 1, 12) if month == 1 else (year, month - 1)
+    next_year, next_month = (year + 1, 1) if month == 12 else (year, month + 1)
+
+    return render(request, 'core/calendar.html', {
+        'weeks': weeks,
+        'month_name': calendar.month_name[month],
+        'year': year,
+        'month': month,
+        'prev_year': prev_year, 'prev_month': prev_month,
+        'next_year': next_year, 'next_month': next_month,
+        'today': today,
+    })
+
+
+@student_required
+def student_reminders(request):
+    today = date.today()
+    tomorrow = today + timedelta(days=1)
+    next_week = today + timedelta(days=7)
+
+    active_qs = (Task.objects
+                 .filter(student=request.user)
+                 .exclude(status=STATUS_DONE)
+                 .select_related('subject')
+                 .order_by('due_date'))
+
+    return render(request, 'core/reminders.html', {
+        'overdue': active_qs.filter(due_date__lt=today),
+        'due_today': active_qs.filter(due_date=today),
+        'due_tomorrow': active_qs.filter(due_date=tomorrow),
+        'due_week': active_qs.filter(due_date__gt=tomorrow, due_date__lte=next_week),
+        'status_choices': STATUSES,
+    })
 
 @student_required
 @require_POST
@@ -187,6 +253,8 @@ def task_status(request, pk):
         task.status = status
         task.save(update_fields=['status'])
         messages.success(request, f'Status changed to {status}.')
+    if request.POST.get('next') == 'reminders':
+        return redirect('reminders')
     return redirect('admin_tasks' if request.user.is_admin_role else 'tasks')
 
 
@@ -367,25 +435,75 @@ def admin_dashboard(request):
         'reset_requests': PasswordResetRequest.objects.filter(resolved=False, user__deleted_at__isnull=True)
                               .select_related('user'),
         'reset_info': request.session.pop('reset_info', None),
+        'contact_messages': ContactMessage.objects.order_by('is_read', '-id')[:5],
+        'unread_messages_count': ContactMessage.objects.filter(is_read=False).count(),
     })
     return render(request, 'core/admin_dashboard.html', ctx)
 
 
 @admin_required
+@require_POST
+def contact_message_read(request, pk):
+    msg = get_object_or_404(ContactMessage, pk=pk)
+    msg.is_read = True
+    msg.save(update_fields=['is_read'])
+    return redirect('dashboard')
+
+
+@admin_required
 def admin_tasks(request):
     qs = Task.objects.filter(student__deleted_at__isnull=True).select_related('subject', 'student')
-    current = request.GET.get('subject', '')
+    current = request.GET.get('subject', '').strip()
+    q = request.GET.get('q', '').strip()
+    status_filter = request.GET.get('status', '').strip()
+
     if current:
         qs = qs.filter(subject__name=current)
+    if q:
+        qs = qs.filter(
+            Q(title__icontains=q) |
+            Q(student__first_name__icontains=q) |
+            Q(student__last_name__icontains=q) |
+            Q(student__school_id__icontains=q)
+        )
+    if status_filter == 'overdue':
+        qs = qs.exclude(status=STATUS_DONE).filter(due_date__lt=date.today())
+    elif status_filter == 'active':
+        qs = qs.exclude(status=STATUS_DONE)
+    elif status_filter in VALID_STATUSES:
+        qs = qs.filter(status=status_filter)    
+
     ctx = _task_counts()
     ctx.update({
         'tasks': qs.order_by('due_date')[:100],
         'categories': Subject.objects.annotate(n=Count('tasks', filter=Q(tasks__deleted_at__isnull=True)))
-                             .order_by('-n', 'name')[:4],
+                             .order_by('-n', 'name'),
         'current': current,
+        'q': q,
+        'status_filter': status_filter,
         'status_choices': STATUSES,
+        'subject_names': Subject.objects.values_list('name', flat=True),
     })
     return render(request, 'core/admin_tasks.html', ctx)
+
+
+@admin_required
+@require_POST
+def admin_task_edit(request, pk):
+    task = get_object_or_404(Task, pk=pk, student__deleted_at__isnull=True)
+    form = TaskForm(request.POST)
+    if not form.is_valid():
+        messages.error(request, first_error(form))
+        return redirect('admin_tasks')
+
+    d = form.cleaned_data
+    task.subject = get_subject(d['subject'])
+    task.title = d['title']
+    task.due_date = d['due_date']
+    task.status = d['status']
+    task.save()
+    messages.success(request, f'Task "{task.title}" updated.')
+    return redirect('admin_tasks')
 
 
 def _students_context(request, form=None, form_action=None, open_form=False):

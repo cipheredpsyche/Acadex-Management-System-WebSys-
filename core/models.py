@@ -28,6 +28,7 @@ class User(AbstractUser):
     school_id = models.CharField('School ID', max_length=30, unique=True, null=True, blank=True)
 
     # personal information
+    age = models.PositiveIntegerField(null=True, blank=True)
     gender = models.CharField(max_length=10, choices=GENDERS, blank=True)
     birthdate = models.DateField(null=True, blank=True)
     address = models.CharField(max_length=200, blank=True)
@@ -68,13 +69,6 @@ class User(AbstractUser):
         return (parts[0][0] + (parts[-1][0] if len(parts) > 1 else '')).upper()
 
     @property
-    def age(self):
-        if not self.birthdate:
-            return None
-        t = date.today()
-        return t.year - self.birthdate.year - ((t.month, t.day) < (self.birthdate.month, self.birthdate.day))
-
-    @property
     def course_code(self):
         """'BS Information Technology' -> 'BSIT'"""
         words = self.course.split()
@@ -93,7 +87,7 @@ class User(AbstractUser):
     def edit_json(self):
         """Used by the Edit Student popup to fill in the form."""
         return json.dumps({
-            'full_name': self.full_name, 'gender': self.gender,
+            'full_name': self.full_name, 'age': self.age or '', 'gender': self.gender,
             'birthdate': self.birthdate.isoformat() if self.birthdate else '',
             'address': self.address, 'email': self.email, 'contact_number': self.contact_number,
             'course': self.course, 'academic_year': self.academic_year,
@@ -175,11 +169,12 @@ class SchoolSettings(models.Model):
 
 
 class ContactMessage(models.Model):
-    """Messages sent from the public Contact page."""
-    name = models.CharField(max_length=100)
+    name = models.CharField(max_length=120)
     email = models.EmailField()
     message = models.TextField()
+    is_read = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
+    deleted_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         ordering = ['-created_at']

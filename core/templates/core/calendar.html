@@ -1,0 +1,66 @@
+{% extends 'core/base_app.html' %}
+{% block title %}Calendar{% endblock %}
+{% block page_head %}
+<section class="page-head"><h1>Calendar</h1></section>
+{% endblock %}
+{% block content %}
+<style>
+  .cal-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+  .cal-nav { display:flex; align-items:center; gap:8px; }
+  .cal-grid { display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,.06); border:1px solid #e5dcd7; }
+  .cal-dow { background:#61021A; color:#fff; font-weight:700; font-size:13px; text-align:center; padding:11px 6px; letter-spacing:.3px; }
+  .cal-cell { min-height:112px; padding:8px; border-right:1px solid #eee6e1; border-bottom:1px solid #eee6e1; display:flex; flex-direction:column; gap:5px; }
+  .cal-cell:nth-child(7n) { border-right:none; }
+  .cal-cell.empty { background:#faf6f3; }
+  .cal-cell.today { background:#fff7f8; }
+  .cal-day { font-size:13px; font-weight:700; color:#3b2f2f; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; }
+  .cal-cell.today .cal-day { background:#61021A; color:#fff; }
+  .cal-task { display:block; font-size:12px; font-weight:600; padding:4px 8px; border-radius:8px; text-decoration:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .cal-task.done { background:#e2e8f0; color:#475569; text-decoration:line-through; }
+  .cal-task.prog { background:#dcfce7; color:#166534; }
+  .cal-task.pend { background:#dbeafe; color:#1e40af; }
+  .cal-task.late { background:#fee2e2; color:#991b1b; }
+  @media (max-width: 780px) { .cal-cell { min-height:80px; padding:5px; } .cal-task { font-size:11px; padding:3px 5px; } }
+</style>
+
+<div class="pad-top">
+  <div class="cal-bar">
+    <h2 class="section-title" style="margin:0">{{ month_name }} {{ year }}</h2>
+    <div class="cal-nav">
+      <a class="btn btn-cream" href="{% url 'calendar' %}?year={{ prev_year }}&month={{ prev_month }}">&lsaquo; Prev</a>
+      <a class="btn btn-cream" href="{% url 'calendar' %}">Today</a>
+      <a class="btn btn-cream" href="{% url 'calendar' %}?year={{ next_year }}&month={{ next_month }}">Next &rsaquo;</a>
+      <a class="btn btn-maroon" href="{% url 'tasks' %}">+ Add Task</a>
+    </div>
+  </div>
+
+  <div class="cal-grid">
+    <div class="cal-dow">Sun</div>
+    <div class="cal-dow">Mon</div>
+    <div class="cal-dow">Tue</div>
+    <div class="cal-dow">Wed</div>
+    <div class="cal-dow">Thu</div>
+    <div class="cal-dow">Fri</div>
+    <div class="cal-dow">Sat</div>
+
+    {% for week in weeks %}
+      {% for cell in week %}
+        {% if cell.day %}
+          <div class="cal-cell {% if cell.is_today %}today{% endif %}">
+            <span class="cal-day">{{ cell.day }}</span>
+            {% for t in cell.tasks %}
+              <a href="{% url 'tasks' %}"
+                 title="{{ t.subject.name }}: {{ t.title }} ({{ t.status }})"
+                 class="cal-task {% if t.status == 'Completed' %}done{% elif t.is_overdue %}late{% elif t.status == 'In Progress' %}prog{% else %}pend{% endif %}">
+                {{ t.title }}
+              </a>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="cal-cell empty"></div>
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

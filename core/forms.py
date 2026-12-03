@@ -122,13 +122,16 @@ class StudentForm(_FullNameMixin, forms.ModelForm):
 
     class Meta:
         model = User
-        fields = ['gender', 'birthdate', 'address', 'email', 'contact_number',
+        fields = ['age', 'gender', 'birthdate', 'address', 'email', 'contact_number',
                   'course', 'academic_year', 'year_level', 'section', 'school_id']
-        widgets = {'birthdate': forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d')}
+        widgets = {
+            'age': forms.NumberInput(attrs={'id': 'ageField', 'min': 1, 'max': 120, 'placeholder': 'Enter age'}),
+            'birthdate': forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d'),
+        }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        for name in ['gender', 'birthdate', 'address', 'email', 'contact_number', 'course',
+        for name in ['age', 'gender', 'birthdate', 'address', 'email', 'contact_number', 'course',
                      'academic_year', 'year_level', 'section', 'school_id']:
             self.fields[name].required = True
         self.fields['birthdate'].widget.attrs['max'] = date.today().isoformat()
@@ -136,9 +139,8 @@ class StudentForm(_FullNameMixin, forms.ModelForm):
         self.fields['password'].widget.attrs['autocomplete'] = 'new-password'
         for f in self.fields.values():
             f.widget.attrs.setdefault('class', 'input')
-        self.order_fields(['full_name', 'gender', 'birthdate', 'address', 'email', 'contact_number',
+        self.order_fields(['full_name', 'age', 'gender', 'birthdate', 'address', 'email', 'contact_number',
                            'course', 'academic_year', 'year_level', 'section', 'password', 'school_id'])
-
     def clean_birthdate(self):
         d = self.cleaned_data['birthdate']
         if d > date.today() or d.year < 1920:
@@ -174,8 +176,11 @@ class ProfileForm(_FullNameMixin, forms.ModelForm):
 
     class Meta:
         model = User
-        fields = ['gender', 'birthdate', 'address', 'email', 'contact_number']
-        widgets = {'birthdate': forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d')}
+        fields = ['age', 'gender', 'birthdate', 'address', 'email', 'contact_number']
+        widgets = {
+            'age': forms.NumberInput(attrs={'min': 1, 'max': 120, 'placeholder': 'Enter age'}),
+            'birthdate': forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d'),
+        }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -183,7 +188,7 @@ class ProfileForm(_FullNameMixin, forms.ModelForm):
         self.fields['birthdate'].widget.attrs['max'] = date.today().isoformat()
         for f in self.fields.values():
             f.widget.attrs.setdefault('class', 'input')
-        self.order_fields(['full_name', 'gender', 'birthdate', 'address', 'email', 'contact_number'])
+        self.order_fields(['full_name', 'age', 'gender', 'birthdate', 'address', 'email', 'contact_number'])
 
     def clean_email(self):
         return self.cleaned_data['email'].strip().lower()

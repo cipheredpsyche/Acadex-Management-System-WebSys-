@@ -1,0 +1,110 @@
+{% extends 'core/base_app.html' %}
+{% block title %}Reminders{% endblock %}
+{% block page_head %}
+<section class="page-head tall"><h1>Reminders</h1>
+  <div class="stats stats-4 in-head">
+    <div class="stat"><strong>{{ overdue|length }}</strong><span>Overdue</span></div>
+    <div class="stat"><strong>{{ due_today|length }}</strong><span>Due Today</span></div>
+    <div class="stat"><strong>{{ due_tomorrow|length }}</strong><span>Due Tomorrow</span></div>
+    <div class="stat"><strong>{{ due_week|length }}</strong><span>Due This Week</span></div>
+  </div>
+</section>
+{% endblock %}
+{% block content %}
+<style>
+  .rem-list .table-head,
+  .rem-list .trow {
+    grid-template-columns: 2.2fr 1.2fr 1fr 150px;
+  }
+</style>
+
+<div class="pad-top rem-list" style="display:flex;flex-direction:column;gap:24px">
+
+  {% if overdue %}
+  <section>
+    <h2 class="section-title" style="color:#991b1b">Overdue</h2>
+    <div class="table-head maroon-soft"><span>Task Title</span><span>Subject</span><span>Due Date</span><span>Status</span></div>
+    {% for t in overdue %}
+      <div class="trow">
+        <span class="bold">{{ t.title }}</span>
+        <span class="c">{{ t.subject.name }}</span>
+        <span class="c late">{{ t.due_date|date:"M j, Y" }}</span>
+        <form method="post" action="{% url 'task_status' t.pk %}" class="status-form">
+          {% csrf_token %}<input type="hidden" name="next" value="reminders">
+          <select name="status" class="pill pill-{{ t.status_class }}" onchange="this.form.submit()" aria-label="Status">
+            {% for value, label in status_choices %}<option value="{{ value }}" {% if value == t.status %}selected{% endif %}>{{ label }}</option>{% endfor %}
+          </select>
+        </form>
+      </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <section>
+    <h2 class="section-title">Due Today</h2>
+    {% if due_today %}
+      <div class="table-head maroon-soft"><span>Task Title</span><span>Subject</span><span>Due Date</span><span>Status</span></div>
+      {% for t in due_today %}
+        <div class="trow">
+          <span class="bold">{{ t.title }}</span>
+          <span class="c">{{ t.subject.name }}</span>
+          <span class="c">{{ t.due_date|date:"M j, Y" }}</span>
+          <form method="post" action="{% url 'task_status' t.pk %}" class="status-form">
+            {% csrf_token %}<input type="hidden" name="next" value="reminders">
+            <select name="status" class="pill pill-{{ t.status_class }}" onchange="this.form.submit()" aria-label="Status">
+              {% for value, label in status_choices %}<option value="{{ value }}" {% if value == t.status %}selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select>
+          </form>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty">No tasks due today.</div>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2 class="section-title">Due Tomorrow</h2>
+    {% if due_tomorrow %}
+      <div class="table-head maroon-soft"><span>Task Title</span><span>Subject</span><span>Due Date</span><span>Status</span></div>
+      {% for t in due_tomorrow %}
+        <div class="trow">
+          <span class="bold">{{ t.title }}</span>
+          <span class="c">{{ t.subject.name }}</span>
+          <span class="c">{{ t.due_date|date:"M j, Y" }}</span>
+          <form method="post" action="{% url 'task_status' t.pk %}" class="status-form">
+            {% csrf_token %}<input type="hidden" name="next" value="reminders">
+            <select name="status" class="pill pill-{{ t.status_class }}" onchange="this.form.submit()" aria-label="Status">
+              {% for value, label in status_choices %}<option value="{{ value }}" {% if value == t.status %}selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select>
+          </form>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty">No tasks due tomorrow.</div>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2 class="section-title">Due Later This Week</h2>
+    {% if due_week %}
+      <div class="table-head maroon-soft"><span>Task Title</span><span>Subject</span><span>Due Date</span><span>Status</span></div>
+      {% for t in due_week %}
+        <div class="trow">
+          <span class="bold">{{ t.title }}</span>
+          <span class="c">{{ t.subject.name }}</span>
+          <span class="c">{{ t.due_date|date:"M j, Y" }}</span>
+          <form method="post" action="{% url 'task_status' t.pk %}" class="status-form">
+            {% csrf_token %}<input type="hidden" name="next" value="reminders">
+            <select name="status" class="pill pill-{{ t.status_class }}" onchange="this.form.submit()" aria-label="Status">
+              {% for value, label in status_choices %}<option value="{{ value }}" {% if value == t.status %}selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select>
+          </form>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty">No other tasks due this week.</div>
+    {% endif %}
+  </section>
+
+</div>
+{% endblock %}

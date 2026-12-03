@@ -32,7 +32,7 @@
   <a class="stat" href="{% url 'admin_tasks' %}"><strong>{{ pending }}</strong><span>Pending</span></a>
 </div>
 
-<div class="activity-head"><h2 class="section-title">Recent Activities</h2><a href="{% url 'admin_tasks' %}" class="view-all">View all</a></div>
+<div class="activity-head"><h2 class="section-title">Recent Activities</h2></div>
 <div class="activity-grid">
   <div class="stack">
     <section class="panel">
@@ -42,6 +42,37 @@
     <section class="panel">
       <h3 class="panel-title">Deactivated Accounts</h3>
       <ol>{% for s in deactivated %}<li>{{ s.full_name }}</li>{% empty %}<li class="muted">None</li>{% endfor %}</ol>
+    </section>
+
+    <section class="panel">
+      <h3 class="panel-title">
+        Contact Messages
+        {% if unread_messages_count %}
+          <span class="count-pill">{{ unread_messages_count }}</span>
+        {% endif %}
+      </h3>
+      {% for m in contact_messages %}
+        <div class="notify-row" style="flex-direction:column;align-items:stretch;gap:6px;{% if not m.is_read %}background:#fff7f8;padding:10px 12px;border-radius:10px;{% endif %}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <div>
+              <b>{{ m.name }}</b> <span class="muted">({{ m.email }})</span>
+              {% if not m.is_read %}
+                <span style="background:#e53935;color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;margin-left:6px">NEW</span>
+              {% endif %}
+            </div>
+            {% if not m.is_read %}
+              <form method="post" action="{% url 'contact_message_read' m.pk %}" style="margin:0">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-cream btn-sm">Mark read</button>
+              </form>
+            {% endif %}
+          </div>
+          <p style="margin:0;font-size:14px">{{ m.message }}</p>
+          <small class="muted">{{ m.created_at|timesince }} ago</small>
+        </div>
+      {% empty %}
+        <p class="muted">No messages yet.</p>
+      {% endfor %}
     </section>
   </div>
   <section class="panel">
